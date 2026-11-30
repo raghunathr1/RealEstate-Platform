@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { Link } from "react-router-dom";
@@ -33,10 +32,6 @@ const emptyFilters: PropertyFilters = {
     maxArea: ""
 };
 
-// ========================================
-// FORMAT PRICE IN INDIAN CURRENCY
-// ========================================
-
 const formatPrice = (price: number) => {
     return new Intl.NumberFormat("en-IN", {
         style: "currency",
@@ -44,10 +39,6 @@ const formatPrice = (price: number) => {
         maximumFractionDigits: 0
     }).format(price);
 };
-
-// ========================================
-// PROPERTY CARD COMPONENT
-// ========================================
 
 const PropertyCard = ({
     property,

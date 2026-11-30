@@ -1,10 +1,6 @@
-
 const Appointment = require("../models/Appointment");
 const Property = require("../models/Property");
 
-// ========================================
-// COMMON APPOINTMENT VALIDATION
-// ========================================
 
 const validateAppointment = async (propertyId, appointmentDate) => {
     if (!propertyId || !appointmentDate) {
@@ -45,9 +41,6 @@ const validateAppointment = async (propertyId, appointmentDate) => {
 };
 
 
-// ========================================
-// 1. BOOK APPOINTMENT AS GUEST
-// ========================================
 
 const bookGuestAppointment = async (req, res) => {
     try {
@@ -127,9 +120,6 @@ const bookGuestAppointment = async (req, res) => {
 };
 
 
-// ========================================
-// 2. BOOK APPOINTMENT AS LOGGED-IN USER
-// ========================================
 
 const bookUserAppointment = async (req, res) => {
     try {
@@ -190,9 +180,6 @@ const bookUserAppointment = async (req, res) => {
 };
 
 
-// ========================================
-// 3. CUSTOMER CANCEL APPOINTMENT
-// ========================================
 
 const cancelAppointment = async (req, res) => {
     try {
@@ -251,9 +238,6 @@ const cancelAppointment = async (req, res) => {
 };
 
 
-// ========================================
-// 4. GET MY APPOINTMENTS
-// ========================================
 
 const getMyAppointments = async (req, res) => {
     try {
@@ -284,9 +268,6 @@ const getMyAppointments = async (req, res) => {
 };
 
 
-// ========================================
-// 5. GET APPOINTMENTS RECEIVED BY OWNER
-// ========================================
 
 const getReceivedAppointments = async (req, res) => {
     try {
@@ -322,9 +303,6 @@ const getReceivedAppointments = async (req, res) => {
 };
 
 
-// ========================================
-// 6. OWNER CONFIRM APPOINTMENT
-// ========================================
 
 const confirmAppointment = async (req, res) => {
     try {
@@ -339,7 +317,6 @@ const confirmAppointment = async (req, res) => {
             });
         }
 
-        // Check whether logged-in user owns this property
         const property = await Property.findOne({
             _id: appointment.property,
             owner: req.user.id
@@ -385,11 +362,6 @@ const confirmAppointment = async (req, res) => {
     }
 };
 
-
-// ========================================
-// 7. OWNER CANCEL APPOINTMENT
-// ========================================
-
 const cancelReceivedAppointment = async (req, res) => {
     try {
         const { id } = req.params;
@@ -403,7 +375,6 @@ const cancelReceivedAppointment = async (req, res) => {
             });
         }
 
-        // Check whether logged-in user owns this property
         const property = await Property.findOne({
             _id: appointment.property,
             owner: req.user.id
@@ -449,10 +420,6 @@ const cancelReceivedAppointment = async (req, res) => {
     }
 };
 
-
-// ========================================
-// EXPORT ALL CONTROLLERS
-// ========================================
 
 module.exports = {
     bookGuestAppointment,

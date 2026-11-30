@@ -1,12 +1,6 @@
-
 const Property = require("../models/Property");
 const createImageKitClient = require("../config/imagekit");
 const path = require("path");
-
-
-// ==================================================
-// 1. CREATE NEW PROPERTY
-// ==================================================
 
 const createProperty = async (req, res) => {
     let imagekit;
@@ -41,7 +35,6 @@ const createProperty = async (req, res) => {
             });
         }
 
-        // Validate numeric values
         if (
             !Number.isFinite(Number(price)) ||
             !Number.isFinite(Number(area))
@@ -52,7 +45,6 @@ const createProperty = async (req, res) => {
             });
         }
 
-        // Get images uploaded through Multer
         const files = req.files || [];
 
         if (files.length > 4) {
@@ -62,15 +54,12 @@ const createProperty = async (req, res) => {
             });
         }
 
-        // Initialize ImageKit client
         imagekit = await createImageKitClient();
 
-        // Import ImageKit file helper
         const { toFile } = await import("@imagekit/nodejs");
 
         const imageUrls = [];
 
-        // Upload images to ImageKit
         for (const [index, file] of files.entries()) {
 
             const extension =
@@ -85,16 +74,13 @@ const createProperty = async (req, res) => {
                 folder: "/realestate/properties"
             });
 
-            // Store ImageKit URL
             imageUrls.push(uploadResponse.url);
 
-            // Store ImageKit file ID
             if (uploadResponse.fileId) {
                 uploadedFileIds.push(uploadResponse.fileId);
             }
         }
 
-        // Save property in MongoDB
         const property = await Property.create({
             title,
             description,
@@ -107,11 +93,9 @@ const createProperty = async (req, res) => {
             bedrooms: bedrooms === undefined ? 0 : Number(bedrooms),
             bathrooms: bathrooms === undefined ? 0 : Number(bathrooms),
 
-            // Image information
             images: imageUrls,
             imageFileIds: uploadedFileIds,
 
-            // Logged-in user becomes property owner
             owner: req.user.id
         });
 
@@ -125,8 +109,6 @@ const createProperty = async (req, res) => {
 
         console.error("Create Property Error:", error);
 
-        // Delete uploaded ImageKit files
-        // if property creation fails
         if (imagekit && uploadedFileIds.length > 0) {
             await Promise.allSettled(
                 uploadedFileIds.map((fileId) =>
@@ -153,9 +135,6 @@ const createProperty = async (req, res) => {
 };
 
 
-// ==================================================
-// 2. GET ALL PROPERTIES WITH FILTERS
-// ==================================================
 
 const getAllProperties = async (req, res) => {
 
@@ -169,12 +148,10 @@ const getAllProperties = async (req, res) => {
             maxArea
         } = req.query;
 
-        // Show only available properties
         const filter = {
             status: "available"
         };
 
-        // Allowed property types
         const allowedTypes = [
             "apartment",
             "house",
@@ -183,7 +160,6 @@ const getAllProperties = async (req, res) => {
             "commercial"
         ];
 
-        // Validate property type
         if (
             propertyType &&
             !allowedTypes.includes(propertyType)
@@ -198,7 +174,6 @@ const getAllProperties = async (req, res) => {
             filter.propertyType = propertyType;
         }
 
-        // Convert query values into numbers
         const parseNumber = (value) => {
 
             if (value === undefined) {
@@ -217,7 +192,6 @@ const getAllProperties = async (req, res) => {
         const minA = parseNumber(minArea);
         const maxA = parseNumber(maxArea);
 
-        // Validate filters
         if (
             [minP, maxP, minA, maxA].some(Number.isNaN)
         ) {
@@ -237,7 +211,6 @@ const getAllProperties = async (req, res) => {
             });
         }
 
-        // Price filter
         const priceFilter = {};
 
         if (minP !== null) {
@@ -267,8 +240,6 @@ const getAllProperties = async (req, res) => {
             filter.area = areaFilter;
         }
 
-        // Location filter
-        // Case-insensitive search
         if (location && location.trim()) {
 
             const escapedLocation = location.trim().replace(
@@ -282,7 +253,6 @@ const getAllProperties = async (req, res) => {
             };
         }
 
-        // Fetch properties from MongoDB
         const properties = await Property.find(filter)
             .populate("owner", "name")
             .sort({ createdAt: -1 });
@@ -314,7 +284,6 @@ const updateProperty = async (req, res) => {
     try {
         const { id } = req.params;
 
-        // Find property owned by logged-in user only
         const property = await Property.findOne({
             _id: id,
             owner: req.user.id
@@ -344,14 +313,12 @@ const updateProperty = async (req, res) => {
 
         const updates = {};
 
-        // Pick only allowed fields
         allowedFields.forEach((field) => {
             if (req.body[field] !== undefined) {
                 updates[field] = req.body[field];
             }
         });
 
-        // Validate numeric fields
         const numericFields = [
             "price",
             "area",
@@ -404,15 +371,12 @@ const updateProperty = async (req, res) => {
             });
         }
 
-        // Get previous ImageKit file IDs
         const previousImageFileIds = [
             ...(property.imageFileIds || [])
         ];
 
-        // Apply text and numeric updates
         property.set(updates);
 
-        // Upload new images only when files are provided
         if (files.length > 0) {
 
             imagekit = await createImageKitClient();
@@ -442,17 +406,14 @@ const updateProperty = async (req, res) => {
                 }
             }
 
-            // New images replace the previous gallery
             property.images = newImageUrls;
             property.imageFileIds = newUploadedFileIds;
         }
 
-        // Save updated property in MongoDB
         await property.save();
 
         databaseUpdated = true;
 
-        // Delete old ImageKit images after successful DB update
         if (files.length > 0 && previousImageFileIds.length > 0) {
 
             const deletionResults = await Promise.allSettled(
@@ -482,7 +443,6 @@ const updateProperty = async (req, res) => {
 
         console.error("Update Property Error:", error);
 
-        // Clean up new images if MongoDB update failed
         if (
             !databaseUpdated &&
             imagekit &&
@@ -512,21 +472,16 @@ const updateProperty = async (req, res) => {
     }
 };
 
- // ==================================================
- // 4. DELETE PROPERTY
- // ==================================================
 
 const deleteProperty = async (req, res) => {
     try {
         const { id } = req.params;
 
-        // Find and delete only the logged-in user's property
         const property = await Property.findOneAndDelete({
             _id: id,
             owner: req.user.id
         });
 
-        // Property not found or belongs to another user
         if (!property) {
             return res.status(404).json({
                 success: false,
@@ -599,9 +554,6 @@ const deleteProperty = async (req, res) => {
 };
 
 
-// ==================================================
-// GET SINGLE PROPERTY BY ID
-// ==================================================
 
 const getPropertyById = async (req, res) => {
     try {
@@ -641,9 +593,7 @@ const getPropertyById = async (req, res) => {
 };
 
 
-// ========================================
 // GET MY PROPERTIES
-// ========================================
 
 const getMyProperties = async (req, res) => {
     try {

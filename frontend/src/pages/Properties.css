@@ -1,19 +1,9 @@
-
-/* =========================================
-   1. MAIN PAGE
-========================================= */
-
 .properties-page {
     min-height: 100vh;
     padding: 40px 6%;
     background: #f8fafc;
     color: #1e293b;
 }
-
-
-/* =========================================
-   2. PAGE HEADING
-========================================= */
 
 .properties-heading {
     display: flex;
@@ -47,9 +37,6 @@
 }
 
 
-/* =========================================
-   3. ADD PROPERTY BUTTON
-========================================= */
 
 .add-property-link {
     display: inline-flex;
@@ -71,9 +58,6 @@
 }
 
 
-/* =========================================
-   4. PROPERTY FILTER SECTION
-========================================= */
 
 .property-filters {
     display: grid;
@@ -164,9 +148,6 @@
 }
 
 
-/* =========================================
-   6. PROPERTY RESULTS
-========================================= */
 
 .property-results {
     width: 100%;
@@ -189,10 +170,6 @@
 }
 
 
-/* =========================================
-   7. PROPERTY GRID
-========================================= */
-
 .properties-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -200,9 +177,6 @@
 }
 
 
-/* =========================================
-   8. PROPERTY CARD
-========================================= */
 
 .property-card {
     min-width: 0;
@@ -219,11 +193,6 @@
     transform: translateY(-5px);
     box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
 }
-
-
-/* =========================================
-   9. PROPERTY IMAGE GALLERY
-========================================= */
 
 .property-gallery {
     height: 230px;
@@ -291,9 +260,6 @@
 }
 
 
-/* =========================================
-   10. PROPERTY CARD CONTENT
-========================================= */
 
 .property-card-content {
     padding: 18px;
@@ -319,9 +285,6 @@
 }
 
 
-/* =========================================
-   11. PROPERTY FEATURES
-========================================= */
 
 .property-features {
     display: flex;
@@ -336,9 +299,6 @@
 }
 
 
-/* =========================================
-   12. PROPERTY FOOTER
-========================================= */
 
 .property-card-footer {
     display: flex;
@@ -368,10 +328,6 @@
     white-space: nowrap;
 }
 
-
-/* =========================================
-   13. OWNER ACTION BUTTONS
-========================================= */
 
 .property-owner-actions {
     display: flex;
@@ -418,10 +374,6 @@
 }
 
 
-/* =========================================
-   14. SUCCESS / ERROR / EMPTY MESSAGE
-========================================= */
-
 .property-success {
     padding: 13px 16px;
     margin-bottom: 20px;
@@ -447,10 +399,6 @@
 }
 
 
-/* =========================================
-   15. RESPONSIVE TABLET
-========================================= */
-
 @media (max-width: 1000px) {
 
     .properties-grid {
@@ -463,10 +411,6 @@
 
 }
 
-
-/* =========================================
-   16. RESPONSIVE MOBILE
-========================================= */
 
 @media (max-width: 650px) {
 
@@ -510,10 +454,6 @@
 }
 
 
-/* =========================================
-   17. SMALL MOBILE
-========================================= */
-
 @media (max-width: 400px) {
 
     .property-owner-actions {
@@ -527,7 +467,6 @@
 
 }
 
-/* Book Appointment Button */
 
 .property-booking-action {
     margin-top: 16px;

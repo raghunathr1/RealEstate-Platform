@@ -1,7 +1,6 @@
-
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import axios from "axios";
 
 import api from "../services/api";
@@ -39,7 +38,6 @@ interface CreatePropertyResponse {
 }
 
 const AddProperty = () => {
-    const navigate = useNavigate();
     const formRef = useRef<HTMLFormElement>(null);
 
     const [form, setForm] = useState<PropertyFormData>(initialForm);

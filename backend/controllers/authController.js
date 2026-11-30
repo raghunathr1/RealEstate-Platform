@@ -1,12 +1,9 @@
-
 const User = require("../models/User");
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
 const transporter = require("../config/email");
 
-// ============================================
-// 1. Generate JWT Token
-// ============================================
+// Generate JWT Token
 
 const generateToken = (userId) => {
     return jwt.sign(
@@ -16,9 +13,7 @@ const generateToken = (userId) => {
     );
 };
 
-// ============================================
-// 2. Register User
-// ============================================
+// Register User
 
 const registerUser = async (req, res) => {
     try {
@@ -92,9 +87,7 @@ const registerUser = async (req, res) => {
     }
 };
 
-// ============================================
-// 3. Login User
-// ============================================
+// Login User
 
 const loginUser = async (req, res) => {
     try {
@@ -153,9 +146,7 @@ const loginUser = async (req, res) => {
     }
 };
 
-// ============================================
-// 4. Forgot Password
-// ============================================
+// Forgot Password
 
 const forgotPassword = async (req, res) => {
     try {
@@ -194,7 +185,6 @@ const forgotPassword = async (req, res) => {
             .update(resetToken)
             .digest("hex");
 
-        // Expiry: 15 minutes
         user.resetPasswordExpires = new Date(
             Date.now() + 15 * 60 * 1000
         );
@@ -281,7 +271,6 @@ const forgotPassword = async (req, res) => {
             });
 
         } catch (emailError) {
-            // Clear reset token if email fails
             user.resetPasswordToken = null;
             user.resetPasswordExpires = null;
 
@@ -305,9 +294,7 @@ const forgotPassword = async (req, res) => {
     }
 };
 
-// ============================================
-// 5. Reset Password
-// ============================================
+// Reset Password
 
 const resetPassword = async (req, res) => {
     try {
@@ -349,11 +336,8 @@ const resetPassword = async (req, res) => {
             });
         }
 
-        // Update password
-        // User model automatically hashes it
         user.password = password;
 
-        // Remove reset token after use
         user.resetPasswordToken = null;
         user.resetPasswordExpires = null;
 
@@ -374,9 +358,6 @@ const resetPassword = async (req, res) => {
     }
 };
 
-// ============================================
-// 6. Export Controllers
-// ============================================
 
 module.exports = {
     registerUser,
