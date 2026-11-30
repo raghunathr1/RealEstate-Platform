@@ -1,0 +1,551 @@
+
+/* =========================================
+   1. MAIN PAGE
+========================================= */
+
+.properties-page {
+    min-height: 100vh;
+    padding: 40px 6%;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+
+/* =========================================
+   2. PAGE HEADING
+========================================= */
+
+.properties-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.properties-heading p {
+    color: #b7791f;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.properties-heading h1 {
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.properties-heading span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.properties-heading-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* =========================================
+   3. ADD PROPERTY BUTTON
+========================================= */
+
+.add-property-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 20px;
+    border-radius: 7px;
+    background: #1e293b;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+}
+
+.add-property-link:hover {
+    background: #334155;
+}
+
+
+/* =========================================
+   4. PROPERTY FILTER SECTION
+========================================= */
+
+.property-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    padding: 25px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    margin-bottom: 40px;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.filter-field input,
+.filter-field select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    font-size: 14px;
+    color: #1e293b;
+    transition: border 0.2s ease;
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+    border-color: #b7791f;
+    box-shadow: 0 0 0 3px rgba(183, 121, 31, 0.1);
+}
+
+
+/* =========================================
+   5. FILTER BUTTONS
+========================================= */
+
+.filter-actions {
+    display: flex;
+    align-items: end;
+    gap: 10px;
+}
+
+.search-button,
+.reset-button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: background 0.2s ease;
+}
+
+.search-button {
+    background: #1e293b;
+    color: white;
+}
+
+.search-button:hover {
+    background: #334155;
+}
+
+.reset-button {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.reset-button:hover {
+    background: #cbd5e1;
+}
+
+.search-button:disabled,
+.reset-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   6. PROPERTY RESULTS
+========================================= */
+
+.property-results {
+    width: 100%;
+}
+
+.results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.results-heading h2 {
+    font-size: 24px;
+}
+
+.results-heading span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   7. PROPERTY GRID
+========================================= */
+
+.properties-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+
+/* =========================================
+   8. PROPERTY CARD
+========================================= */
+
+.property-card {
+    min-width: 0;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.property-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+
+/* =========================================
+   9. PROPERTY IMAGE GALLERY
+========================================= */
+
+.property-gallery {
+    height: 230px;
+    position: relative;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.property-main-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.property-status {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: white;
+    color: #15803d;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.property-thumbnails {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    display: flex;
+    gap: 6px;
+}
+
+.thumbnail {
+    width: 42px;
+    height: 34px;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid white;
+    border-radius: 4px;
+    cursor: pointer;
+    background: white;
+}
+
+.thumbnail.active {
+    border-color: #d97706;
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.no-property-image {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   10. PROPERTY CARD CONTENT
+========================================= */
+
+.property-card-content {
+    padding: 18px;
+}
+
+.property-location {
+    color: #b7791f;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.property-card-content h2 {
+    font-size: 20px;
+    line-height: 1.4;
+    margin: 8px 0;
+}
+
+.property-description {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 42px;
+}
+
+
+/* =========================================
+   11. PROPERTY FEATURES
+========================================= */
+
+.property-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 14px 0;
+    margin: 16px 0;
+    font-size: 12px;
+    color: #475569;
+}
+
+
+/* =========================================
+   12. PROPERTY FOOTER
+========================================= */
+
+.property-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.property-card-footer strong {
+    font-size: 19px;
+    color: #1e293b;
+}
+
+.property-card-footer p {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.property-type {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 7px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   13. OWNER ACTION BUTTONS
+========================================= */
+
+.property-owner-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.edit-property-link,
+.delete-property-button {
+    flex: 1;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 11px 10px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.edit-property-link {
+    background: #b7791f;
+}
+
+.edit-property-link:hover {
+    background: #92400e;
+}
+
+.delete-property-button {
+    background: #dc2626;
+}
+
+.delete-property-button:hover {
+    background: #b91c1c;
+}
+
+.delete-property-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   14. SUCCESS / ERROR / EMPTY MESSAGE
+========================================= */
+
+.property-success {
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    border-radius: 7px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 14px;
+}
+
+.property-error {
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    border-radius: 7px;
+    color: #b91c1c;
+    background: #fee2e2;
+    font-size: 14px;
+}
+
+.property-message {
+    padding: 30px;
+    text-align: center;
+    color: #64748b;
+}
+
+
+/* =========================================
+   15. RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .properties-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .property-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================
+   16. RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .properties-page {
+        padding: 25px 4%;
+    }
+
+    .properties-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .properties-heading h1 {
+        font-size: 28px;
+    }
+
+    .properties-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .property-filters {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .filter-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .results-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .property-gallery {
+        height: 240px;
+    }
+
+}
+
+
+/* =========================================
+   17. SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+    .property-owner-actions {
+        flex-direction: column;
+    }
+
+    .property-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+/* Book Appointment Button */
+
+.property-booking-action {
+    margin-top: 16px;
+}
+
+.book-property-link {
+    display: inline-block;
+    width: 100%;
+    padding: 12px 16px;
+    background: #2456a6;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.book-property-link:hover {
+    background: #183f80;
+}

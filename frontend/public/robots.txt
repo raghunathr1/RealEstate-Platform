@@ -1,0 +1,9 @@
+
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /add-property
+Disallow: /edit-property/
+Disallow: /book-appointment/
+
+Sitemap: https://YOUR-DOMAIN.vercel.app/sitemap.xml

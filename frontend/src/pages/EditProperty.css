@@ -1,0 +1,232 @@
+
+.edit-property-page {
+    min-height: 100vh;
+    padding: 40px 6%;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+.edit-property-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.edit-property-header p {
+    color: #b7791f;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.edit-property-header h1 {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.edit-property-header span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.edit-property-header a {
+    background: #1e293b;
+    color: white;
+    padding: 11px 16px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.edit-property-form {
+    max-width: 950px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.edit-property-form h2 {
+    font-size: 20px;
+    margin-bottom: 22px;
+}
+
+.edit-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.edit-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edit-form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.edit-form-field label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.edit-form-field input,
+.edit-form-field select,
+.edit-form-field textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    color: #1e293b;
+    font: inherit;
+    font-size: 14px;
+}
+
+.edit-form-field input:focus,
+.edit-form-field select:focus,
+.edit-form-field textarea:focus {
+    border-color: #b7791f;
+    box-shadow: 0 0 0 3px rgba(183, 121, 31, 0.1);
+}
+
+.edit-form-field textarea {
+    resize: vertical;
+}
+
+.edit-images-section {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.edit-images-section h2 {
+    margin-bottom: 12px;
+}
+
+.edit-images-section p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.edit-image-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.edit-image-grid img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.image-warning {
+    color: #92400e !important;
+    background: #fef3c7;
+    padding: 12px;
+    border-radius: 7px;
+}
+
+.image-help {
+    margin-top: 12px;
+}
+
+.edit-images-section input[type="file"] {
+    width: 100%;
+    padding: 14px;
+    border: 1px dashed #94a3b8;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.edit-submit-button,
+.back-to-properties {
+    width: 100%;
+    margin-top: 24px;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: #1e293b;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.edit-submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.back-to-properties {
+    max-width: 950px;
+    display: block;
+    margin: 15px auto;
+    background: #475569;
+}
+
+.edit-message {
+    text-align: center;
+    padding: 40px;
+    color: #64748b;
+}
+
+.edit-error,
+.edit-success {
+    padding: 12px;
+    margin-top: 18px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.edit-error {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.edit-success {
+    color: #166534;
+    background: #dcfce7;
+}
+
+@media (max-width: 650px) {
+    .edit-property-page {
+        padding: 25px 4%;
+    }
+
+    .edit-property-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .edit-property-header h1 {
+        font-size: 27px;
+    }
+
+    .edit-property-form {
+        padding: 20px;
+    }
+
+    .edit-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .edit-form-field.full-width {
+        grid-column: auto;
+    }
+
+    .edit-image-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
