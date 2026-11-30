@@ -36,8 +36,6 @@
     gap: 12px;
 }
 
-
-
 .add-property-link {
     display: inline-flex;
     justify-content: center;
@@ -56,8 +54,6 @@
 .add-property-link:hover {
     background: #334155;
 }
-
-
 
 .property-filters {
     display: grid;
@@ -101,9 +97,8 @@
     box-shadow: 0 0 0 3px rgba(183, 121, 31, 0.1);
 }
 
-
 /* =========================================
-   5. FILTER BUTTONS
+   FILTER BUTTONS
 ========================================= */
 
 .filter-actions {
@@ -147,8 +142,6 @@
     cursor: not-allowed;
 }
 
-
-
 .property-results {
     width: 100%;
 }
@@ -169,14 +162,11 @@
     font-size: 14px;
 }
 
-
 .properties-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
 }
-
-
 
 .property-card {
     min-width: 0;
@@ -259,16 +249,25 @@
     font-size: 14px;
 }
 
-
+/* =========================================
+   PROPERTY INFORMATION
+========================================= */
 
 .property-card-content {
     padding: 18px;
 }
 
 .property-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     color: #b7791f;
     font-size: 13px;
     margin-bottom: 8px;
+}
+
+.property-location svg {
+    flex-shrink: 0;
 }
 
 .property-card-content h2 {
@@ -284,7 +283,9 @@
     min-height: 42px;
 }
 
-
+/* =========================================
+   PROPERTY FEATURES AND LUCIDE ICONS
+========================================= */
 
 .property-features {
     display: flex;
@@ -298,7 +299,20 @@
     color: #475569;
 }
 
+.property-features span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
 
+.property-features svg {
+    flex-shrink: 0;
+    color: #64748b;
+}
+
+/* =========================================
+   PROPERTY FOOTER
+========================================= */
 
 .property-card-footer {
     display: flex;
@@ -328,6 +342,9 @@
     white-space: nowrap;
 }
 
+/* =========================================
+   OWNER ACTION BUTTONS
+========================================= */
 
 .property-owner-actions {
     display: flex;
@@ -373,6 +390,9 @@
     cursor: not-allowed;
 }
 
+/* =========================================
+   SUCCESS AND ERROR MESSAGES
+========================================= */
 
 .property-success {
     padding: 13px 16px;
@@ -398,6 +418,34 @@
     color: #64748b;
 }
 
+/* =========================================
+   BOOKING BUTTON
+========================================= */
+
+.property-booking-action {
+    margin-top: 16px;
+}
+
+.book-property-link {
+    display: inline-block;
+    width: 100%;
+    padding: 12px 16px;
+    background: #2456a6;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.book-property-link:hover {
+    background: #183f80;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
 
 @media (max-width: 1000px) {
 
@@ -411,6 +459,9 @@
 
 }
 
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
 
 @media (max-width: 650px) {
 
@@ -453,6 +504,9 @@
 
 }
 
+/* =========================================
+   SMALL MOBILE
+========================================= */
 
 @media (max-width: 400px) {
 
@@ -465,26 +519,4 @@
         flex-direction: column;
     }
 
-}
-
-
-.property-booking-action {
-    margin-top: 16px;
-}
-
-.book-property-link {
-    display: inline-block;
-    width: 100%;
-    padding: 12px 16px;
-    background: #2456a6;
-    color: white;
-    text-align: center;
-    text-decoration: none;
-    border-radius: 6px;
-    font-weight: 600;
-    transition: background 0.2s ease;
-}
-
-.book-property-link:hover {
-    background: #183f80;
 }

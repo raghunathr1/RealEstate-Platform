@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { Link } from "react-router-dom";
+import {
+    MapPin,
+    BedDouble,
+    Bath,
+    Ruler
+} from "lucide-react";
 import axios from "axios";
 
 import api from "../services/api";
@@ -131,7 +137,8 @@ const PropertyCard = ({
             <div className="property-card-content">
 
                 <p className="property-location">
-                    📍 {property.location}
+                    <MapPin size={16} strokeWidth={2} />
+                    <span>{property.location}</span>
                 </p>
 
                 <h2>{property.title}</h2>
@@ -144,15 +151,18 @@ const PropertyCard = ({
                 <div className="property-features">
 
                     <span>
-                        🛏 {property.bedrooms} Beds
+                        <BedDouble size={16} strokeWidth={1.8} />
+                        {property.bedrooms} Beds
                     </span>
 
                     <span>
-                        🛁 {property.bathrooms} Baths
+                        <Bath size={16} strokeWidth={1.8} />
+                        {property.bathrooms} Baths
                     </span>
 
                     <span>
-                        📐 {property.area} {property.areaUnit}
+                        <Ruler size={16} strokeWidth={1.8} />
+                        {property.area} {property.areaUnit}
                     </span>
 
                 </div>
